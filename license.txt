@@ -1,3 +1,5 @@
+NOTICE: This repository is licensed GPL-3.0-only. The legacy AGPL text below is retained as historical file content and is not the selected app license. See LICENSE and NOTICE.
+
                     GNU AFFERO GENERAL PUBLIC LICENSE
                        Version 3, 19 November 2007
 

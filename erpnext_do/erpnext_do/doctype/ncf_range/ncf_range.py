@@ -1,0 +1,65 @@
+# Copyright (c) 2026, Hedron SRL and contributors
+# For license information, please see license.txt
+
+import frappe
+from frappe.model.document import Document
+from frappe.utils import get_datetime
+
+
+class NCFRange(Document):
+	def validate(self):
+		self._validate_numbers()
+		self._validate_overlap()
+
+	def _validate_numbers(self):
+		if self.start_number < 1:
+			frappe.throw("Start Number must be at least 1")
+		if self.end_number < self.start_number:
+			frappe.throw("End Number cannot be lower than Start Number")
+		if not self.current_number:
+			self.current_number = self.start_number
+		if self.current_number < self.start_number or self.current_number > self.end_number:
+			frappe.throw("Current Number must be within the configured range")
+
+	def _validate_overlap(self):
+		filters = {
+			"company": self.company,
+			"fiscal_document_code": self.fiscal_document_code,
+			"prefix": self.prefix,
+			"name": ["!=", self.name],
+			"disabled": 0,
+		}
+		candidate_names = frappe.get_all("NCF Range", filters=filters, pluck="name")
+		for candidate_name in candidate_names:
+			candidate = frappe.get_doc("NCF Range", candidate_name)
+			if candidate.start_number <= self.end_number and candidate.end_number >= self.start_number:
+				frappe.throw(
+					f"This range overlaps NCF Range {candidate.name} for company {self.company}"
+				)
+
+	@frappe.whitelist()
+	def allocate(self):
+		if not frappe.has_permission("NCF Range", "write", doc=self):
+			frappe.throw("Not permitted to allocate from this NCF Range", frappe.PermissionError)
+
+		frappe.db.sql(
+			"SELECT name FROM `tabNCF Range` WHERE name=%s FOR UPDATE",
+			self.name,
+		)
+		latest = frappe.get_doc("NCF Range", self.name)
+
+		if latest.disabled:
+			frappe.throw("This NCF Range is disabled")
+		if latest.valid_until and latest.valid_until < frappe.utils.today():
+			frappe.throw("This NCF Range expired on {0}".format(latest.valid_until))
+		if latest.current_number > latest.end_number:
+			frappe.throw("This NCF Range is exhausted")
+
+		allocated_number = latest.current_number
+		latest.db_set("current_number", allocated_number + 1, update_modified=False)
+		latest.db_set("last_allocated", get_datetime(), update_modified=False)
+
+		return "{0}{1:010d}".format(latest.prefix, allocated_number)
+
+	def remaining_quantity(self):
+		return max(0, self.end_number - self.current_number + 1)

@@ -1,0 +1,15 @@
+ERPNext Do — Dominican Republic Localization
+
+License: GNU General Public License v3.0 (GPL-3.0)
+
+Copyright: Hedron SRL and contributors
+
+Migration provenance:
+- The migration may adapt Dominican accounting and electronic invoicing behavior from
+  the owner-supplied do_base repository and e-cf repository.
+- The Ecuador ERPNext repository is used only as a technical architecture reference
+  unless separately reviewed and adapted under compatible provenance.
+- Third-party notices must be preserved in derived files and dependency declarations.
+
+The repository owner authorized reuse and adaptation of the supplied Dominican
+Odoo source code for this ERPNext migration on 2026-12-22.

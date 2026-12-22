@@ -30,4 +30,4 @@ Pre-commit is configured to use the following tools for checking and formatting 
 
 ### License
 
-agpl-3.0
+GPL-3.0-only. Adapted source provenance and ownership notices are recorded in `NOTICE`.

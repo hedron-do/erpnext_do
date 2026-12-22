@@ -3,7 +3,7 @@ app_title = "Erpnext Do"
 app_publisher = "Hedron SRL"
 app_description = "."
 app_email = "info@hedron.do"
-app_license = "agpl-3.0"
+app_license = "GPL-3.0-only"
 
 # Apps
 # ------------------
