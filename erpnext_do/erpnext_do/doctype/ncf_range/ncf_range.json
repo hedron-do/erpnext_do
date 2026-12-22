@@ -19,6 +19,13 @@
   "column_break_2",
   "alert_threshold",
   "disabled",
+  "low_stock",
+  "remaining_quantity_field",
+  "section_break_reconciliation",
+  "cancelled_from",
+  "cancelled_to",
+  "cancellation_reason",
+  "reconciliation_status",
   "last_allocated"
  ],
  "fields": [
@@ -34,6 +41,13 @@
   {"fieldname":"column_break_2","fieldtype":"Column Break"},
   {"default":"10","fieldname":"alert_threshold","fieldtype":"Int","label":"Low Range Alert Threshold","non_negative":1},
   {"default":"0","fieldname":"disabled","fieldtype":"Check","label":"Disabled"},
+  {"default":"0","fieldname":"low_stock","fieldtype":"Check","label":"Low Stock","read_only":1},
+  {"fieldname":"remaining_quantity_field","fieldtype":"Int","label":"Remaining Quantity","read_only":1},
+  {"fieldname":"section_break_reconciliation","fieldtype":"Section Break","label":"Cancellation and Reconciliation"},
+  {"fieldname":"cancelled_from","fieldtype":"Int","label":"Cancelled From","non_negative":1},
+  {"fieldname":"cancelled_to","fieldtype":"Int","label":"Cancelled To","non_negative":1},
+  {"fieldname":"cancellation_reason","fieldtype":"Small Text","label":"Cancellation Reason"},
+  {"default":"Not Reconciled","fieldname":"reconciliation_status","fieldtype":"Select","label":"Reconciliation Status","options":"Not Reconciled\nReconciled\nException","read_only":1},
   {"fieldname":"last_allocated","fieldtype":"Datetime","label":"Last Allocated","read_only":1}
  ],
  "index_web_pages_for_search": 0,

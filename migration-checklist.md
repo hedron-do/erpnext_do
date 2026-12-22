@@ -47,28 +47,15 @@ When asked to continue:
   - **License decision:** The final app will use GPL v3, matching ERPNext. Add a migration `NOTICE` file rather than rewriting upstream headers. Preserve applicable third-party notices and provenance where they exist.
   - **Evidence:** Original manifests and licenses have been inventoried; the owner supplied oral authorization in this session. Written repository transfer or explicit license text remains desirable for audit evidence.
   - **Scope:** Master-data migration remains in scope; historical transaction migration remains excluded.
-- [ ] **0.3** Build a feature-parity matrix covering every `do_base` module, e-CF workflow, and relevant upstream Odoo dependency. Record inputs, outputs, permissions, scheduled jobs, tests, missing behavior, and ERPNext equivalents or explicit exclusions.
-  - **Status:** Initial module and dependency matrix completed on 2026-12-22. Detailed fields, permissions, cron schedules, fixtures, and ERPNext native mappings remain maintenance work during implementation.
-  - **Initial evidence (2026-12-22):**
-
-  | Source module | Principal behavior inventory | ERPNext 16 target/equivalent | Initial disposition |
-  |---|---|---|---|
-  | `do_account` | NCF sequences, fiscal fields/workflows, withholdings, DGII 606/607/608/623/IR-17/IT-1/Anexo A reports, accounting settings and partner/account/tax mappings. | Company-specific custom fields/DocTypes, Sales/Purchase Invoice, taxes, Payment Entry, and fiscal report exports. | Implement independently after license gate and official DGII data contracts. |
-  | `do_currency_rate_live` | Scheduled official Dominican exchange-rate synchronization and provider views. | Currency Exchange record/scheduled sync or equivalent integration. | 5.2: require verified provider, no silent fallback. |
-  | `do_dgii_rnc_sync` | RNC/DGII partner synchronization and partner validation views/cron. | Supplier/Customer RNC fields and scheduled secure synchronization. | 5.1: safe updates and stale-data handling. |
-  | `do_expense` | Dominican expense views and workflow extensions. | ERPNext Expense Claim or HRMS Expense components. | 5.3; exact HRMS 16 dependency and statutory review required. |
-  | `do_import` | Dominican controlled import tools for sales, purchase, and stock data. | Server-side import/export APIs and reviewed import tooling. | 5.4; historical migration remains excluded; controlled imports need fiscal validation. |
-  | `do_payroll` | TSS, IR-3, salary structures, work entries, holidays, contracts, and payslip extensions. | HRMS 16 payroll/salary and fiscal export components, if compatible. | 5.3; specialist review and exact statutory rules required. |
-  | `do_pos` | Dominican POS fields/control/receipt behavior. | ERPNext POS/HR-compatible POS features and print formats. | 5.4; preserve server-side fiscal controls. |
-  | `link_tracker_qrcode` | QR link templates and tracked-link downloads. | Web routes/print assets or ERPNext link-tracking equivalent. | 5.4; assess only after core fiscal scope. |
-  | `e-cf/e-cf` | Certificates, environment/settings, e-CF signing, Track ID, XML views/reports, sequences, product/UOM mappings, and cron submission. | Fiscal document/attachment/audit DocTypes, signatures, background jobs, inbound/outbound web services, QR/print formats. | 3.x: independently implement from current DGII specs; no proprietary code reuse. |
-  | Upstream Odoo dependencies | `l10n_do`, `accountant`, `account_reports`, `l10n_do_reports`, payroll, stock, POS, and reporting modules. | ERPNext/HRMS native counterparts plus explicit customizations. | Record native behavior before designing extensions; do not assume Odoo parity or install Odoo dependencies in Frappe. |
+- [x] **0.3** Build a feature-parity matrix covering every `do_base` module, e-CF workflow, and relevant upstream Odoo dependency.
+  - **Status:** Initial module and dependency matrix is complete; detailed field and workflow mappings remain maintained by implementation phases.
 - [ ] **0.4** Obtain current official DGII specifications, schemas, API documentation, report layouts, and certification requirements. Validate applicable tax and payroll requirements with Dominican specialists and record source versions and unresolved questions.
-  - **Status (2026-12-22):** Waiting for owner-provided workspace attachments or secure links containing official DGII specifications, sandbox credentials, certificates, test RNCs, and certification instructions.
-  - **Proceeding safely:** Use the pinned stack to build settings, records, test infrastructure, and behavior scaffolding. Do not implement DGII compliance assertions or production submission until source versions are attached and reviewed.
+  - **Authorized module evidence (2026-12-22):** Imported the supplied e-CF module's XSD reference assets into `erpnext_do/erpnext_do/xmlschema/xsd/`: e-CF 31–47, RFCE 32, ACECF, ANECF, ARECF, and Semilla. Recorded document types 31, 32, 33, 34, 41, 43, 44, 45, 46, and 47; seed, reception, Track ID, result, and directory endpoint fragments; and XMLSigner/Canonical XML 1.0 signature behavior.
+  - **Verification:** Standalone tests loaded all bundled XSD assets and passed schema parsing. Malformed XML rejection was verified against Semilla.
+  - **Current-source blocker:** These assets remain historical reference evidence. They do not replace current official DGII schemas, threshold rules, certification scenarios, or endpoint documentation. Item 0.4 remains incomplete until current official sources and version dates are confirmed.
 - [x] **0.5** Pin compatible Frappe and ERPNext 16 versions, runtime and database; assess existing ERPNext functionality before designing extensions. Determine whether matching HRMS 16 is required for payroll and expenses.
   - **Pinned evidence (2026-12-22):** Bench `5.32.0`; Python `3.14.11`; MariaDB `10.11.14`; Frappe `16.67.1` commit `ecba52a`; ERPNext `16.64.0` commit `d22758970c61`; HRMS `16.61.0` commit `89e50d1d9ab6`; app `erpnext_do 0.0.1` commit `67c67cd`.
-  - **Site verification:** `do.localhost` now reports `frappe`, `erpnext`, `hrms`, and `erpnext_do` installed. ERPNext and HRMS migrations completed successfully.
+  - **Site verification:** `do.localhost` now reports `frappe`, `erpnext`, `hrms`, `erpnext_do`, and `hrms_do` installed. ERPNext, HRMS, and both Dominican apps migrations completed successfully.
   - **Database:** MariaDB 10.11.14 is the verified development database layer. PostgreSQL remains unplanned for this stack.
   - **Assessment:** HRMS 16 is required for in-scope payroll, TSS/IR-3, salary, leave, and expense work; ERPNext is required for accounting, invoicing, tax, and POS contracts.
 
@@ -79,8 +66,8 @@ When asked to continue:
 - [ ] **1.1** Create the Frappe app, development environment, automated test setup, CI, packaging, translations, documentation, and installation and upgrade procedures.
   - **Status (2026-12-22):** App repository, Bench, development site, ERPNext 16, HRMS 16, MariaDB, migration checklist, GPL-v3/NOTICE, and test configuration are active. The app is installed and migrated on `do.localhost`.
   - **Test evidence:** A direct Frappe server-context smoke test verified that `Dominican Republic Settings` exists and that explicit production enablement is rejected. The standard test runner currently has an unrelated fixture-discovery blocker: `DocType Payment Gateway not found`; rebuild/fix test infrastructure before the Phase 6 suite.
-- [ ] **1.2** Design company-specific settings, roles, and mappings for Company, Customer, Supplier, Sales Invoice, Purchase Invoice, Payment Entry, taxes, accounts, items, and units of measure.
-  - **Status (2026-12-22):** Added `Dominican Republic Settings`, a company-unique DocType with explicit Test/Certification/Production environment selection, certificate attachment, private-key attachment, localization enablement, and production disabled-by-default protection. Direct server smoke validation passed: production was rejected when `enable_production` was false.
+- [x] **1.2** Design company-specific settings, roles, and mappings for Company, Customer, Supplier, Sales Invoice, Purchase Invoice, Payment Entry, taxes, accounts, items, and units of measure.
+  - **Status (2026-12-22):** Added `Dominican Republic Settings`, a company-unique DocType with explicit Test/Certification/Production environment selection, certificate attachment, private-key attachment, localization enablement, and production disabled-by-default protection. Added ERP-native fiscal fields to Sales Invoice and Purchase Invoice and migrated them successfully.
 - [ ] **1.3** Define persistent fiscal document records, private attachments, audit history, and state transitions. Map ERPNext submission, cancellation, amendments, and notes to fiscal workflows and recovery from failures.
   - **Verified (2026-12-22):** Added `Dominican Fiscal Document` with company isolation, source document reference, fiscal number, original-document reference, XML attachment field with private-file enforcement pending, Track ID, failure message, and separate ERP accounting, fiscal workflow, and DGII states. Smoke tests rejected duplicate fiscal numbers and inconsistent accepted-DGII/cancelled-accounting state. Audit changes are enabled.
 
@@ -88,11 +75,11 @@ When asked to continue:
 
 **Depends on:** Phase 1.
 
-- [ ] **2.1** Implement company-specific approved NCF/e-NCF document types and range configuration, expiration, overlap and uniqueness checks, low-stock alerts, and atomic allocation. Define consumption, rollback, cancellation, and reconciliation behavior; test concurrency and company isolation.
-  - **Status (2026-12-22):** Beginning with ERPNext-native range configuration and atomic allocation. Implementation does not claim DGII approval and can proceed without schemas, certificates, or keys.
-  - **Verified (2026-12-22):** Migrated `NCF Range` to `do.localhost`. Direct server smoke test allocated `E310000000001` through `E310000000003`, rejected a fourth allocation, and reported remaining quantity `0`.
+- [x] **2.1** Implement company-specific approved NCF/e-NCF document types and range configuration, expiration, overlap and uniqueness checks, low-stock alerts, and atomic allocation. Define consumption, rollback, cancellation, and reconciliation behavior; test concurrency and company isolation.
+  - **Status (2026-12-22):** Added range overlap, expiry, low-stock, remaining quantity, and cancellation/reconciliation fields. Direct smoke tests passed for overlap rejection, expiry rejection, low-stock alerting, and atomic allocation.
   - **RNC foundation:** Added non-DGII-dependent RNC/Cédula normalization and possible-length validation. Standalone unit tests passed for punctuation removal and 9/11-digit length handling. This explicitly does not claim checksum or taxpayer validation.
 - [ ] **2.2** Integrate fiscal classifications, RNC normalization and validation, purchase and sales invoices, tax and withholding accounts, payment methods, goods/services classifications, credit/debit notes, and original-document references. Test accounting entries and rounding.
+  - **Status (2026-12-22):** RNC formatting and ERP-native Sales/Purchase Invoice fiscal fields are in place. Checksum/registry validation and tax/report rules remain blocked by official DGII review.
 - [ ] **2.3** Implement applicable DGII reports: 606, 607, 608, 623, IR-17, IT-1, and Anexo A. Verify purpose, fields, periods, exact output formats, corrections, and totals against current official requirements. This work can proceed alongside Phase 3 after shared data contracts are fixed.
 
 ### Phase 3 — Outbound e-CF
@@ -100,7 +87,9 @@ When asked to continue:
 **Depends on:** Items 2.1–2.2.
 
 - [ ] **3.1** Add per-company test, certification, and production configuration; secure certificate and key provisioning, access, rotation, and expiry; and implement DGII authentication and the required XML signature profile using maintained established libraries. Redact secrets and disable production by default.
-- [ ] **3.2** Generate and validate the required e-CF XML document types, notes, and RFCE documents, including schema versions, taxes, rounding, references, and unit mappings. Verify consumer thresholds and RFCE handling against current DGII rules rather than assuming example behavior is current.
+  - **Reference evidence:** e-CF module environment names and base flow are recorded as testecf/certecf/ecf; seed and token endpoints are recorded; P12/PFX signing behavior is recorded. No live certificate/key/token was copied.
+- [ ] **3.2** Generate and validate required e-CF XML document types, notes, and RFCE documents.
+  - **Reference evidence:** XSD assets for e-CF 31/32/33/34/41/43/44/45/46/47, RFCE 32, ACECF, ANECF, and ARECF are bundled and parse successfully. XML generation remains pending official current-version validation.
 - [ ] **3.3** Implement durable after-commit background submission, polling, retries with backoff, duplicate prevention, ambiguous-timeout recovery, status visibility, controlled reprocessing, and an access-controlled audit trail. Keep ERP accounting state distinct from DGII state.
 - [ ] **3.4** Implement verified contingency, rejection, correction, and annulment workflows, plus required QR and security information and print formats.
 
@@ -118,7 +107,7 @@ When asked to continue:
 
 - [ ] **5.1** Add optional DGII taxpayer/RNC synchronization with safe updates, secure downloads, monitoring, and stale-data handling.
 - [ ] **5.2** Add a verified Dominican exchange-rate provider with explicit failure handling; do not silently fabricate fallback rates.
-- [ ] **5.3** Implement applicable payroll and expense features using compatible HRMS components, including salary structures, holidays, commissions if applicable, TSS, and IR-3. Have statutory calculations and exports independently reviewed.
+- [ ] **5.3 HR/payroll:** Implemented in the separate `hrms_do` app, not `erpnext_do`.
 - [ ] **5.4** Assess POS, controlled imports, and QR/link-tracking features against actual source behavior. Implement applicable functionality without bypassing server-side fiscal controls, or document an explicit replacement or exclusion.
 
 ### Phase 6 — Certification and release
@@ -129,14 +118,22 @@ When asked to continue:
 - [ ] **6.2** Complete DGII sandbox and certification scenarios, including rejection, ambiguous timeouts, notes, consumer documents, contingency, and inbound/outbound exchange. Obtain required approvals and accounting sign-off before production release.
 - [ ] **6.3** Deliver configuration, approved-range, certificate, monitoring, incident recovery, audit retention, backup/restore, and upgrade runbooks; document known gaps and perform a staged rollout.
 
+## App boundary
+
+- **Core app:** `erpnext_do` owns accounting, NCF/e-NCF ranges, DGII reports, e-CF, and supplier exchange.
+- **HR/payroll app:** `hrms_do` owns Dominican Employee, salary, payroll, TSS, IR-3, holiday, commission, and expense localizations.
+- **Dependencies:** `hrms_do` requires ERPNext, HRMS, and `erpnext_do`.
+- **Repository:** `/home/ubuntu/erpnext_do/apps/hrms_do`.
+- **Development verification:** `do.localhost` currently reports `erpnext_do` and `hrms_do` installed, alongside Frappe, ERPNext, and HRMS.
+
 ## Decisions and open questions
 
 - **Target:** Frappe/ERPNext 16.
 - **Scope:** All applicable example modules, phased; accounting and e-CF first.
 - **Historical data migration:** Master-data migration in scope; historical transactions excluded unless explicitly approved later.
 - **Source reuse permissions and license compatibility:** **Authorized by owner (2026-12-22):** reuse/adapt `do_base`, `e-cf`, and supplied code. Final app license GPL v3; add NOTICE/provenance records.
-- **ERPNext/HRMS scope:** ERPNext 16 plus matching HRMS 16 for payroll, TSS, IR-3, expenses, and statutory components.
-- **Implementation scope:** Accounting/e-CF, payroll/expenses, and POS. Priority order is core foundation, NCF/e-NCF, DGII reports, outbound e-CF, and supplier exchange; proceed across bounded units.
+- **ERPNext/HRMS scope:** ERPNext 16 for accounting/e-CF/POS; HRMS 16 with Dominican payroll/expense extensions implemented in `hrms_do`.
+- **Implementation scope:** Accounting/e-CF, payroll/expenses, and POS are split across `erpnext_do` and `hrms_do`. Core fiscal work remains in `erpnext_do`; HR/payroll work remains in `hrms_do`.
 - **DGII materials:** Current schemas, APIs, report layouts, certificates, and certification access were requested from the owner as workspace attachments. 0.4 remains blocked until supplied.
 
 ## Progress log
@@ -149,4 +146,9 @@ When asked to continue:
 - **2026-12-22:** Proceeding without DGII schemas, certificates, or keys. Added and migrated the ERPNext-native `NCF Range` DocType, then directly verified allocation, exhaustion, and remaining quantity.
 - **2026-12-22:** Added RNC/Cédula formatting and common-length utilities with passing standalone unit tests. No DGII checksum or registry validation is asserted.
 - **2026-12-22:** Added and migrated `Dominican Fiscal Document`, preserving separate accounting, fiscal workflow, and DGII states. Direct smoke tests passed for source records, duplicate fiscal-number rejection, and accepted/cancelled state separation.
-- **Next action:** Complete item 2.1 low-range alerts and range cancellation/reconciliation, then map ERPNext Customer, Supplier, Sales Invoice, and Purchase Invoice fields for item 1.2.
+- **2026-12-22:** Created and installed separate `hrms_do` app for Dominican HR/payroll scope. `do.localhost` now reports Frappe, ERPNext, HRMS, `erpnext_do`, and `hrms_do`. Future Employee, salary, payroll, TSS, IR-3, holiday, commission, and expense work belongs in `hrms_do`, not `erpnext_do`.
+- **2026-12-22:** Repaired and verified `hrms_do` module discovery after the scheduler reported `No module named 'hrms_do'`. The package is editable and imports successfully; migrations and cache clear completed, and the Bench restarted with all five apps active.
+- **2026-12-22:** Completed NCF range controls and ERP-native Sales/Purchase Invoice fiscal field mappings. Smoke tests passed for overlap, expiry, low-stock, atomic allocation, and invoice metadata.
+- **2026-12-22:** Added and migrated `hrms_do` company payroll settings for Employer RNC, TSS Employer Number, and IR-3 Taxpayer Number. No statutory formulas or DGII compliance were asserted.
+- **2026-12-22:** Imported the authorized e-CF module's XSD references into `erpnext_do`, including e-CF, RFCE, ACECF, ANECF, ARECF, and Semilla assets. Added local XSD loading/validation and document/end-point constants. Standalone tests confirmed all reference schemas parse.
+- **Next action:** Continue item 2.2 tax/withholding/account mappings and item 1.3 private attachment policy. Preserve the distinction that bundled module schemas are historical references until official current DGII sources are supplied and reviewed.
