@@ -8,7 +8,7 @@ app_license = "GPL-3.0-only"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe/erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -160,13 +160,11 @@ after_install = "erpnext_do.custom_fields.setup_custom_fields"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"File": {
+		"before_insert": "erpnext_do.file_events.enforce_private_fiscal_attachment",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
