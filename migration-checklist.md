@@ -64,7 +64,7 @@ When asked to continue:
 **Depends on:** Phase 0.
 
 - [ ] **1.1** Create the Frappe app, development environment, automated test setup, CI, packaging, translations, documentation, and installation and upgrade procedures.
-  - **Status (2026-12-22):** App repository, Bench, development site, ERPNext 16, HRMS 16, MariaDB, migration checklist, GPL-v3/NOTICE, and test configuration are active. The app is installed and migrated on `do.localhost`.
+  - **Status (2026-12-22):** Added GitHub Actions CI/linter workflows for `erpnext_do`, Frappe testing metadata, and stable standalone accounting/XSD tests. Verified 4 tests pass, refreshed editable packages, migrated both apps, and confirmed all five app stack entries.
   - **Test evidence:** A direct Frappe server-context smoke test verified that `Dominican Republic Settings` exists and that explicit production enablement is rejected. The standard test runner currently has an unrelated fixture-discovery blocker: `DocType Payment Gateway not found`; rebuild/fix test infrastructure before the Phase 6 suite.
 - [x] **1.2** Design company-specific settings, roles, and mappings for Company, Customer, Supplier, Sales Invoice, Purchase Invoice, Payment Entry, taxes, accounts, items, and units of measure.
   - **Status (2026-12-22):** Added `Dominican Republic Settings`, a company-unique DocType with explicit Test/Certification/Production environment selection, certificate attachment, private-key attachment, localization enablement, and production disabled-by-default protection. Added ERP-native fiscal fields to Sales Invoice and Purchase Invoice and migrated them successfully.
@@ -89,7 +89,8 @@ When asked to continue:
   - **Remaining:** RNC checksum/registry validation, actual withholding statutes, tax account setup, credit/debit mappings, accounting-entry fixture tests, and official DGII rounding rules remain pending review.
   - **Next action:** Complete the remaining statutory validation and integration tasks; prepare for Phase 3.
 - [ ] **2.3** Validate and certify the implementation with Dominican authorities. Prepare and submit all required documentation, samples, and evidence of compliance.
-  - **Status:** Pending. Prepare documentation and evidence of compliance for submission to Dominican authorities.
+  - **Reference report baseline (2026-12-29):** Added ERPNext Script Reports `DGII 606 Reference` and `DGII 607 Reference` with company/date filters, RNC mapping, fiscal number, ITBIS, withholding, grand total, and invoice references. Both reports migrated and registered successfully; smoke tests returned 12 and 10 columns with no rows for an empty period.
+  - **Important:** These are internal reference reports, not official DGII export layouts or certification evidence. Exact 606/607/608/623 layouts, corrections, totals, and CSV/text formats remain pending official specifications.
   - **Next action:** Complete any remaining implementation tasks; compile and submit certification documentation.
 
 ### Phase 3 — Reporting and integration
@@ -126,5 +127,6 @@ When asked to continue:
 ## Progress log
 
 - **2026-12-22:** Completed ERP-native Dominican tax/account mapping foundation: ITBIS indicators, tax inclusion, withholding fields, rounding account, Account DGII classification, and Item Tax Template indicator. Standalone decimal and reference tax-indicator tests passed.
-- **2026-12-22:** Added `[tool.bench.frappe-dependencies]` to `erpnext_do` and `hrms_do` pyproject metadata. Both editable packages reinstall, both apps build, migrations succeed, and all five apps remain installed.
-- **Next action:** Start item 2.3 report fixture contracts, or continue item 1.1 test/CI packaging. Do not assert statutory compliance until official DGII rates/report layouts are verified.
+- **2026-12-22:** Added GitHub Actions CI/linter workflows for `erpnext_do`, Frappe testing metadata, and stable standalone accounting/XSD tests. Verified 4 tests pass, refreshed editable packages, migrated both apps, and confirmed all five app stack entries.
+- **2026-12-29:** Added and migrated `DGII 606 Reference` and `DGII 607 Reference` Script Reports plus pure row-builder fixture tests. Both reports registered and executed successfully for an empty period; official DGII export layout certification remains pending.
+- **Next action:** Add 608/623 reference report contracts and golden-fixture tests, then begin secure outbound e-CF scaffolding only after official XML/schema versions are confirmed.

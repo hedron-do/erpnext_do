@@ -68,3 +68,6 @@ docstring-code-format = true
 [tool.bench.frappe-dependencies]
 frappe = ">=16.60.0,<17.0.0"
 erpnext = ">=16.50.0,<17.0.0"
+
+[tool.frappe.testing.function_type_validation]
+max_module_depth = 1

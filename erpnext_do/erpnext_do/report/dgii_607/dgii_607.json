@@ -1,0 +1,14 @@
+{
+ "add_total_row": 1,
+ "creation": "2026-12-29 00:00:00.000000",
+ "doctype": "Report",
+ "disabled": 0,
+ "is_standard": "Yes",
+ "module": "Erpnext Do",
+ "name": "DGII 607 Reference",
+ "report_name": "DGII 607 Reference",
+ "report_type": "Script Report",
+ "ref_doctype": "Sales Invoice",
+ "roles": [{"role": "Accounts Manager"}, {"role": "Accounts User"}],
+ "filters": []
+}
