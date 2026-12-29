@@ -16,6 +16,7 @@ def get_custom_fields():
 			{"fieldname":"do_itbis_withheld","label":"ITBIS Withheld","fieldtype":"Currency","insert_after":"do_tax_included"},
 			{"fieldname":"do_isr_withheld","label":"ISR Withheld","fieldtype":"Currency","insert_after":"do_itbis_withheld"},
 			{"fieldname":"do_rounding_account","label":"Dominican Rounding Account","fieldtype":"Link","options":"Account","insert_after":"do_isr_withheld"},
+			{"fieldname":"do_cancellation_reason","label":"DGII Cancellation Reason","fieldtype":"Small Text","insert_after":"do_original_fiscal_number"},
 		],
 		"Purchase Invoice": [
 			{"fieldname":"do_fiscal_document_code","label":"Fiscal Document Code","fieldtype":"Data","insert_after":"naming_series"},

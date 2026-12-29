@@ -89,7 +89,7 @@ When asked to continue:
   - **Remaining:** RNC checksum/registry validation, actual withholding statutes, tax account setup, credit/debit mappings, accounting-entry fixture tests, and official DGII rounding rules remain pending review.
   - **Next action:** Complete the remaining statutory validation and integration tasks; prepare for Phase 3.
 - [ ] **2.3** Validate and certify the implementation with Dominican authorities. Prepare and submit all required documentation, samples, and evidence of compliance.
-  - **Reference report baseline (2026-12-29):** Added ERPNext Script Reports `DGII 606 Reference` and `DGII 607 Reference` with company/date filters, RNC mapping, fiscal number, ITBIS, withholding, grand total, and invoice references. Both reports migrated and registered successfully; smoke tests returned 12 and 10 columns with no rows for an empty period.
+  - **Reference report baseline (2026-12-29):** Added ERPNext Script Reports `DGII 606 Reference`, `DGII 607 Reference`, `DGII 608 Reference`, and `DGII 623 Reference`. 606/607 provide purchase/sales totals, 608 provides cancelled Sales Invoices and cancellation reason, and 623 provides purchase withholding totals. All reports migrated and registered successfully; smoke tests returned 12, 10, 6, and 10 columns with no rows for empty periods.
   - **Important:** These are internal reference reports, not official DGII export layouts or certification evidence. Exact 606/607/608/623 layouts, corrections, totals, and CSV/text formats remain pending official specifications.
   - **Next action:** Complete any remaining implementation tasks; compile and submit certification documentation.
 
@@ -103,7 +103,10 @@ When asked to continue:
 - [ ] **3.2** Integrate with external systems: DGII web services, payment gateways, and banking interfaces. Implement data import/export as required.
   - **Status:** Pending. Define integration requirements and prioritize based on stakeholder input.
   - **Next action:** Identify and engage with external system stakeholders; define and document integration requirements.
-- [ ] **3.3** Validate and certify the reporting and integration implementation with Dominican authorities. Prepare and submit all required documentation, samples, and evidence of compliance.
+- [ ] **3.3** Implement durable after-commit background submission, polling, retries with backoff, duplicate prevention, ambiguous-timeout recovery, status visibility, controlled reprocessing, and an access-controlled audit trail.
+  - **Scaffold verified (2026-12-29):** Durable queue DocType, unique idempotency key, fiscal-document duplicate protection, retry fields/backoff, hourly processing, and no-network disabled transport are implemented and migrated.
+  - **Remaining:** after-commit enqueue hooks, polling, ambiguous timeout, Track ID recovery, state transitions, and permission/audit controls await official transport contracts and credentials.
+- [ ] **3.4** Validate and certify the reporting and integration implementation with Dominican authorities. Prepare and submit all required documentation, samples, and evidence of compliance.
   - **Status:** Pending. Prepare documentation and evidence of compliance for submission to Dominican authorities.
   - **Next action:** Complete any remaining implementation tasks; compile and submit certification documentation.
 
@@ -129,4 +132,7 @@ When asked to continue:
 - **2026-12-22:** Completed ERP-native Dominican tax/account mapping foundation: ITBIS indicators, tax inclusion, withholding fields, rounding account, Account DGII classification, and Item Tax Template indicator. Standalone decimal and reference tax-indicator tests passed.
 - **2026-12-22:** Added GitHub Actions CI/linter workflows for `erpnext_do`, Frappe testing metadata, and stable standalone accounting/XSD tests. Verified 4 tests pass, refreshed editable packages, migrated both apps, and confirmed all five app stack entries.
 - **2026-12-29:** Added and migrated `DGII 606 Reference` and `DGII 607 Reference` Script Reports plus pure row-builder fixture tests. Both reports registered and executed successfully for an empty period; official DGII export layout certification remains pending.
-- **Next action:** Add 608/623 reference report contracts and golden-fixture tests, then begin secure outbound e-CF scaffolding only after official XML/schema versions are confirmed.
+- **2026-12-29:** Added and verified `DGII 608 Reference` and `DGII 623 Reference` Script Reports, plus fixture tests for cancellation and withholding row builders. The live cancellation field and both reports migrated successfully.
+- **2026-12-29:** Added a durable `Dominican ECF Submission` queue with idempotency and fiscal-document duplicate protection, retry fields, Track ID, environment state, and hourly processing hook. Direct smoke tests passed for duplicate rejection and disabled-transport retry behavior; no network submission occurred.
+- **2026-12-29:** Migrated `Dominican ECF Submission` and the hourly queue task. Live smoke test verified duplicate fiscal/environment rejection, retry state, attempt count, null Track ID, and disabled non-network transport. No DGII request or certificate/signing operation occurred.
+- **Next action:** Start item 3.1/3.2 outbound e-CF scaffolding with durable state and private XML handling, while keeping submission disabled until official current schemas and credentials are confirmed.

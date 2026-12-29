@@ -169,23 +169,11 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"erpnext_do.tasks.all"
-# 	],
-# 	"daily": [
-# 		"erpnext_do.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"erpnext_do.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"erpnext_do.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"erpnext_do.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"erpnext_do.tasks.process_ecf_queue",
+	],
+}
 
 # Testing
 # -------
