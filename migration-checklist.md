@@ -127,6 +127,16 @@ When asked to continue:
   - **Status:** Pending. Define support and maintenance processes and responsibilities.
   - **Next action:** Establish support and maintenance procedures; monitor and address post-deployment issues.
 
+### Phase 4 — Supplier exchange
+
+**Depends on:** Outbound queue and fiscal document contracts.
+
+- [ ] **4.1** Implement recipient lookup, document delivery, receipt acknowledgments, and commercial acceptance/rejection. Preserve distinct DGII and recipient states.
+  - **Status (2026-12-29):** Deferred until official recipient delivery and commercial-response contracts are confirmed.
+- [ ] **4.2** Implement secure inbound e-CF reception with authentication, certificate/signature verification, schema validation, replay protection, resource limits, duplicate detection, and reviewed draft Purchase Invoices.
+  - **Reference scaffold (2026-12-29):** Added `Dominican Supplier ECF` with company/RNC/e-NCF duplicate protection, SHA-256 XML hash replay detection, private XML storage, reference-XSD validation, signature state, and audit tracking. Live smoke test passed private storage, hash generation, duplicate rejection, and invalid-schema rejection.
+  - **Remaining:** certificate/signature verification, endpoint authentication, replay nonce/resource limits, draft Purchase Invoice creation/review, acknowledgments, and commercial responses await official DGII specifications and credentials.
+
 ## Progress log
 
 - **2026-12-22:** Completed ERP-native Dominican tax/account mapping foundation: ITBIS indicators, tax inclusion, withholding fields, rounding account, Account DGII classification, and Item Tax Template indicator. Standalone decimal and reference tax-indicator tests passed.
@@ -135,4 +145,9 @@ When asked to continue:
 - **2026-12-29:** Added and verified `DGII 608 Reference` and `DGII 623 Reference` Script Reports, plus fixture tests for cancellation and withholding row builders. The live cancellation field and both reports migrated successfully.
 - **2026-12-29:** Added a durable `Dominican ECF Submission` queue with idempotency and fiscal-document duplicate protection, retry fields, Track ID, environment state, and hourly processing hook. Direct smoke tests passed for duplicate rejection and disabled-transport retry behavior; no network submission occurred.
 - **2026-12-29:** Migrated `Dominican ECF Submission` and the hourly queue task. Live smoke test verified duplicate fiscal/environment rejection, retry state, attempt count, null Track ID, and disabled non-network transport. No DGII request or certificate/signing operation occurred.
-- **Next action:** Start item 3.1/3.2 outbound e-CF scaffolding with durable state and private XML handling, while keeping submission disabled until official current schemas and credentials are confirmed.
+- **2026-12-29:** Added and migrated `Dominican Supplier ECF` with private XML storage, SHA-256 replay hash, duplicate RNC/e-NCF protection, reference-XSD validation, and audit tracking. Live smoke test passed private storage, hash generation, duplicate rejection, and invalid-schema rejection; signature/authentication and Purchase Invoice review remain pending.
+- **Draft Purchase Invoice (2026-12-29):** Valid supplier e-CF records can extract RNC, e-NCF, supplier name, issue date, and sequence validity date, resolve or create a Supplier in a non-group Supplier Group, and create an unsubmitted Purchase Invoice with fiscal fields. Live smoke test created draft `ACC-PINV-2026-00001`, `docstatus=0`, and linked it to the supplier record. No invoice submission or posting occurs automatically.
+- **2026-12-29:** Completed reviewed draft Purchase Invoice creation from validated supplier e-CF XML. Verified an unsubmitted `ACC-PINV-*` record is created, linked to supplier RNC/e-NCF data, and never posted automatically.
+- **2026-12-29:** Added separate commercial recipient states (`Pending`, `Accepted`, `Rejected`, `Not Sent`) and local accepted/rejected actions to `Dominican Supplier ECF`. Live smoke test verified state separation and rejection reason capture; no recipient/DGII commercial transport was sent.
+- **2026-12-29:** `hrms_do` added Employee RNC/Cédula, TSS affiliate, IR-3 taxpayer, salary component statutory category, salary slip TSS/IR-3 fields, and disabled fixture helpers. Live HRMS metadata and two payroll fixture tests passed; no statutory calculation is effective.
+- **Next action:** Add commercial acceptance/rejection acknowledgement placeholders or move to HRMS statutory fixture work in `hrms_do`. Official DGII transport contracts, signature verification, and submission credentials remain blockers.

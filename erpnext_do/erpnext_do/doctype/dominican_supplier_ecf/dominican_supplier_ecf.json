@@ -1,0 +1,33 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:SUP-ECF-{YYYY}-{#####}",
+ "creation": "2026-12-29 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["company","supplier","sender_rnc","document_code","encf","issue_date","amount_total","xml_attachment","xml_hash","section_break_1","state","signature_status","validation_status","purchase_invoice","failure_message","commercial_state","commercial_reason","commercial_response_date","received_on"],
+ "fields": [
+  {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1},
+  {"fieldname":"supplier","fieldtype":"Link","label":"Supplier","options":"Supplier"},
+  {"fieldname":"sender_rnc","fieldtype":"Data","label":"Sender RNC","reqd":1},
+  {"fieldname":"document_code","fieldtype":"Select","label":"Document Code","options":"31\n32\n33\n34\n41\n43\n44\n45\n46\n47","reqd":1},
+  {"fieldname":"encf","fieldtype":"Data","label":"e-NCF","reqd":1},
+  {"fieldname":"issue_date","fieldtype":"Date","label":"Issue Date"},
+  {"fieldname":"amount_total","fieldtype":"Currency","label":"Amount Total"},
+  {"fieldname":"xml_attachment","fieldtype":"Attach","label":"XML Attachment","reqd":1},
+  {"fieldname":"xml_hash","fieldtype":"Data","label":"SHA-256 XML Hash","read_only":1,"unique":1},
+  {"fieldname":"section_break_1","fieldtype":"Section Break","label":"Reception State"},
+  {"default":"Received","fieldname":"state","fieldtype":"Select","label":"State","options":"Received\nValidated\nReviewed\nDraft Purchase Invoice\nCommercially Accepted\nCommercially Rejected\nRejected\nDuplicate\nArchived","reqd":1},
+  {"default":"Not Checked","fieldname":"signature_status","fieldtype":"Select","label":"Signature Status","options":"Not Checked\nValid\nInvalid\nUnavailable","read_only":1},
+  {"default":"Pending","fieldname":"validation_status","fieldtype":"Select","label":"XSD Validation Status","options":"Pending\nValid\nInvalid\nUnavailable","read_only":1},
+  {"fieldname":"purchase_invoice","fieldtype":"Link","label":"Draft Purchase Invoice","options":"Purchase Invoice","read_only":1},
+  {"fieldname":"failure_message","fieldtype":"Small Text","label":"Failure Message","read_only":1},
+  {"fieldname":"received_on","fieldtype":"Datetime","label":"Received On","read_only":1},
+  {"default":"Pending","fieldname":"commercial_state","fieldtype":"Select","label":"Commercial Recipient State","options":"Pending\nAccepted\nRejected\nNot Sent","read_only":1},
+  {"fieldname":"commercial_reason","fieldtype":"Small Text","label":"Commercial Rejection Reason"},
+  {"fieldname":"commercial_response_date","fieldtype":"Datetime","label":"Commercial Response Date","read_only":1}
+ ],
+ "index_web_pages_for_search":0,"links":[],"modified":"2026-12-29 00:00:00.000000","modified_by":"Administrator","module":"Erpnext Do","name":"Dominican Supplier ECF","naming_rule":"Expression","owner":"Administrator",
+ "permissions":[{"create":1,"delete":1,"email":1,"export":1,"print":1,"read":1,"report":1,"role":"System Manager","share":1,"write":1},{"create":1,"read":1,"write":1,"role":"Accounts Manager","report":1},{"read":1,"role":"Accounts User","report":1}],
+ "sort_field":"modified","sort_order":"DESC","track_changes":1
+}
