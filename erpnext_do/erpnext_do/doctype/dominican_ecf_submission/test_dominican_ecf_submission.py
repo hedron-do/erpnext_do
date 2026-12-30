@@ -4,11 +4,13 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
+from erpnext_do.erpnext_do.doctype.dominican_ecf_submission.dominican_ecf_submission import is_valid_ecf_transition
+
 
 class TestDominicanECFSubmission(FrappeTestCase):
 	def tearDown(self):
 		frappe.db.delete("Dominican ECF Submission")
-		frappe.db.delete("Dominican Fiscal Document", {"document_code": "QUEUE-TEST"})
+		frappe.db.delete("Dominican Fiscal Document", {"document_code": "31"})
 
 	def test_duplicate_and_disabled_processing(self):
 		company = frappe.db.get_value("Company", {}, "name")
@@ -17,8 +19,8 @@ class TestDominicanECFSubmission(FrappeTestCase):
 			"company": company,
 			"source_doctype": "Company",
 			"source_docname": company,
-			"document_code": "QUEUE-TEST",
-			"fiscal_number": "QUEUE-TEST-001",
+			"document_code": "31",
+			"fiscal_number": "E310000000001",
 			"accounting_state": "Submitted",
 			"fiscal_state": "Draft",
 			"dgii_state": "Not Submitted",
@@ -53,3 +55,24 @@ class TestDominicanECFSubmission(FrappeTestCase):
 		self.assertEqual(first.attempts, 1)
 		self.assertEqual(first.state, "Retrying")
 		self.assertIsNone(first.track_id)
+
+	def test_valid_ecf_transition(self):
+		self.assertTrue(is_valid_ecf_transition("Draft", "Queued"))
+		self.assertTrue(is_valid_ecf_transition("Queued", "Sending"))
+		self.assertTrue(is_valid_ecf_transition("Sending", "Retrying"))
+		self.assertTrue(is_valid_ecf_transition("Retrying", "Failed"))
+
+	def test_invalid_ecf_transition(self):
+		self.assertFalse(is_valid_ecf_transition("Draft", "Sending"))
+		self.assertFalse(is_valid_ecf_transition("Queued", "Draft"))
+		self.assertFalse(is_valid_ecf_transition("Sending", "Queued"))
+		self.assertFalse(is_valid_ecf_transition("Failed", "Accepted"))
+
+	def test_state_transition_matrix(self):
+		self.assertTrue(is_valid_ecf_transition("Draft", "Queued"))
+		self.assertTrue(is_valid_ecf_transition("Queued", "Sending"))
+		self.assertTrue(is_valid_ecf_transition("Sending", "Retrying"))
+		self.assertTrue(is_valid_ecf_transition("Retrying", "Failed"))
+		self.assertTrue(is_valid_ecf_transition("Failed", "Queued"))
+		self.assertFalse(is_valid_ecf_transition("Accepted", "Sending"))
+		self.assertFalse(is_valid_ecf_transition("Cancelled", "Queued"))

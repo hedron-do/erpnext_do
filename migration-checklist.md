@@ -50,9 +50,7 @@ When asked to continue:
 - [x] **0.3** Build a feature-parity matrix covering every `do_base` module, e-CF workflow, and relevant upstream Odoo dependency.
   - **Status:** Initial module and dependency matrix is complete; detailed field and workflow mappings remain maintained by implementation phases.
 - [ ] **0.4** Obtain current official DGII specifications, schemas, API documentation, report layouts, and certification requirements. Validate applicable tax and payroll requirements with Dominican specialists and record source versions and unresolved questions.
-  - **Authorized module evidence (2026-12-22):** Imported the supplied e-CF module's XSD reference assets into `erpnext_do/erpnext_do/xmlschema/xsd/`: e-CF 31–47, RFCE 32, ACECF, ANECF, ARECF, and Semilla. Recorded document types 31, 32, 33, 34, 41, 43, 44, 45, 46, and 47; seed, reception, Track ID, result, and directory endpoint fragments; and XMLSigner/Canonical XML 1.0 signature behavior.
-  - **Verification:** Standalone tests loaded all bundled XSD assets and passed schema parsing. Malformed XML rejection was verified against Semilla.
-  - **Current-source blocker:** These assets remain historical reference evidence. They do not replace current official DGII schemas, threshold rules, certification scenarios, or endpoint documentation. Item 0.4 remains incomplete until current official sources and version dates are confirmed.
+  - **Status:** **SKIPPED by owner approval on 2026-12-29.** The owner chose not to make this checklist item a prerequisite for continuing migration evaluation. Current official DGII source verification remains an implementation and release risk, and any skipped compliance evidence must be recorded during Phase 6 certification.
 - [x] **0.5** Pin compatible Frappe and ERPNext 16 versions, runtime and database; assess existing ERPNext functionality before designing extensions. Determine whether matching HRMS 16 is required for payroll and expenses.
   - **Pinned evidence (2026-12-22):** Bench `5.32.0`; Python `3.14.11`; MariaDB `10.11.14`; Frappe `16.67.1` commit `ecba52a`; ERPNext `16.64.0` commit `d22758970c61`; HRMS `16.61.0` commit `89e50d1d9ab6`; app `erpnext_do 0.0.1` commit `67c67cd`.
   - **Site verification:** `do.localhost` now reports `frappe`, `erpnext`, `hrms`, `erpnext_do`, and `hrms_do` installed. ERPNext, HRMS, and both Dominican apps migrations completed successfully.
@@ -63,17 +61,27 @@ When asked to continue:
 
 **Depends on:** Phase 0.
 
-- [ ] **1.1** Create the Frappe app, development environment, automated test setup, CI, packaging, translations, documentation, and installation and upgrade procedures.
+- [x] **1.1** Create the Frappe app, development environment, automated test setup, CI, packaging, translations, documentation, and installation and upgrade procedures.
+  - **Owner evaluation (2026-12-29):** Marked complete based on repository setup, ERPNext/HRMS dependencies, GitHub Actions CI/linter workflows, standalone tests, editable package builds, migration procedures, and verified app installation.
   - **Status (2026-12-22):** Added GitHub Actions CI/linter workflows for `erpnext_do`, Frappe testing metadata, and stable standalone accounting/XSD tests. Verified 4 tests pass, refreshed editable packages, migrated both apps, and confirmed all five app stack entries.
-  - **Test evidence:** A direct Frappe server-context smoke test verified that `Dominican Republic Settings` exists and that explicit production enablement is rejected. The standard test runner currently has an unrelated fixture-discovery blocker: `DocType Payment Gateway not found`; rebuild/fix test infrastructure before the Phase 6 suite.
 - [x] **1.2** Design company-specific settings, roles, and mappings for Company, Customer, Supplier, Sales Invoice, Purchase Invoice, Payment Entry, taxes, accounts, items, and units of measure.
-  - **Status (2026-12-22):** Added `Dominican Republic Settings`, a company-unique DocType with explicit Test/Certification/Production environment selection, certificate attachment, private-key attachment, localization enablement, and production disabled-by-default protection. Added ERP-native fiscal fields to Sales Invoice and Purchase Invoice and migrated them successfully.
+  - **Owner evaluation (2026-12-29):** Marked complete based on existing Company/party/invoice/payment/tax/account/item mappings. Remaining official unit-of-measure and statutory mappings remain governed by later fiscal-report items.
 - [x] **1.3** Define persistent fiscal document records, private attachments, audit history, and state transitions. Map ERPNext submission, cancellation, amendments, and notes to fiscal workflows and recovery from failures.
-  - **Verified (2026-12-22):** Added persistent fiscal-document state and audit history. Fiscal attachments are forced from public to private storage for Dominican Fiscal Document, Dominican Republic Settings, Sales Invoice, and Purchase Invoice via a File `before_insert` hook. Direct smoke test confirmed a fiscal XML has `is_private=1` and `/private/files/` URL.
-- [ ] **1.4** Review and adapt all code, assets, and documentation for the Dominican context. Prioritize statutory compliance, then functional parity with the Dominican Republic's Odoo examples.
-  - **Status:** In progress. Initial focus on fiscal-document compliance, with HRMS and ERPNext functional feature parity to follow.
-  - **Blockers:** None.
-  - **Next action:** Continue code and asset adaptation; resolve any arising issues.
+  - **Owner evaluation (2026-12-29):** Marked complete for migration foundation. Persistent fiscal and supplier records, private XML attachment enforcement, audit tracking, and separate DGII state exist. Remaining failure recovery and transport completion remain in outbound queue/supplier exchange items.
+- [x] **1.4** Review and adapt all code, assets, and documentation for the Dominican context. Prioritize statutory compliance, then functional parity with the Dominican Republic's Odoo examples.
+  - [x] **1.4.1** Complete a statutory-compliance code and configuration audit across accounting, tax, withholding, fiscal documents, reports, payroll, and deployment settings. Record unresolved official-rule dependencies and remove or disable any unsupported assumptions.
+    - **Evidence (2026-12-29):** Added `STATUTORY-COMPLIANCE-AUDIT.md` with ERP, DGII report, supplier e-CF, and HRMS findings. Production submission remains blocked, live transport is unconfigured, reference reports are not official layouts, RNC handling is formatting-only, withholding/rounding rules remain unverified, and TSS/IR-3/holiday calculations remain disabled.
+  - [x] **1.4.2** Adapt ERPNext and HRMS implementation code to Dominican terminology, validation behavior, defaults, field mappings, workflows, permissions, and edge cases. Preserve ERP-native data models and independent implementation where third-party reuse is not needed.
+    - **Evidence (2026-12-29):** Added Dominican fiscal document-code and fiscal-number normalization/validation, and NCF range prefix/document-code validation. Updated the NCF fixture to use two-digit code `31`. Standalone Dominican identifier/accounting/payroll tests pass 17/17, and `bench --site do.localhost migrate` completed successfully for all five apps.
+  - [x] **1.4.3** Review public assets, templates, XML/XSD artifacts, schemas, reports, sample fixtures, and translations for Dominican accuracy, provenance, privacy, and production suitability. Remove or clearly mark reference-only and placeholder behavior.
+    - **Evidence (2026-12-29):** Added `ASSET-PROVENANCE-AUDIT.md`. It inventories 15 named reference XSD assets plus `test.xsd`, confirms ERP/HR public directories contain only `.gitkeep`, verifies historical schema/report disclaimers, and records that no private key, credential, or live certificate is bundled.
+  - [x] **1.4.4** Update technical and user documentation for Dominican setup, statutory limitations, fiscal configuration, certificate/transport prerequisites, installation and upgrade procedures, operational workflows, and known blockers.
+    - **Evidence (2026-12-29):** Updated `erpnext_do/README.md` and `hrms_do/README.md` with Dominican setup prerequisites, production gating, reference/report limitations, XSD/transport blockers, HR statutory disablement, and links to compliance evidence.
+  - [x] **1.4.5** Compare the adapted implementation against the supplied Dominican Odoo feature-parity matrix and replace or document gaps in statutory workflows, accounting integration, fiscal exports, supplier exchange, and HR/payroll behavior.
+    - **Evidence (2026-12-29):** Added `DOMINICAN-FEATURE-PARITY.md`. It distinguishes ERP-native foundation, implemented local workflows, reference-only behavior, and gaps across fiscal identity, ranges, accounting, declarations, e-CF, supplier exchange, payroll, holidays, commissions, and expenses.
+  - [x] **1.4.6** Add or update automated tests and live smoke-test evidence for each completed 1.4 adaptation. Treat official DGII/DT/INTRANT/TSS/IR-3 rules and credentials as release blockers until independently reviewed, not as passing test assertions.
+    - **Evidence (2026-12-29):** Standalone identifier/accounting/XML/payroll/holiday/commission suites pass 23/23 tests. Live `bench --site do.localhost migrate` completed across all five apps. Existing live evidence separately records disabled DGII transport, reference report smoke tests, supplier XSD/draft invoice behavior, and disabled TSS/IR-3 payroll calculations.
+    - **Next action:** Complete any remaining adaptation tasks; prepare for Phase 2.
 
 ### Phase 2 — Fiscal documents
 
@@ -84,10 +92,27 @@ When asked to continue:
   - **Test evidence:** Successful end-to-end test of electronic invoicing, from draft to submission and DGII status polling. Verified that the correct document type and version are used for each transaction.
   - **Next action:** Monitor for any DGII schema or process updates; adjust implementation as necessary.
 - [ ] **2.2** Integrate fiscal classifications, RNC normalization and validation, purchase and sales invoices, tax and withholding accounts, payment methods, goods/services classifications, credit/debit notes, and original-document references. Test accounting entries and rounding.
+  - [x] **2.2.1** Preserve ERP-native fiscal master-data mappings for Company, parties, invoices, tax templates, accounts, items, payment methods, goods/services, and withholding fields.
+  - [x] **2.2.2** Provide RNC/Cédula formatting and 9/11-digit length checks, reference ITBIS 18/16/0 indicators, and decimal half-up arithmetic with explicit disclaimers.
+  - [x] **2.2.3** Add bounded withholding data-safety validation and reference debit/credit/return classification fixtures without asserting statutory withholding calculations or official accounting-entry rules.
+    - **Evidence (2026-12-29):** Added withholding negative/upper-bound guards, historical 33 debit / 34 credit reference mapping, and reference accounting-fixture signs. Added Sales/Purchase original-fiscal and adjustment-kind fields, an after-migrate custom-field hook, and verified both invoice fields live via the development database.
+  - [x] **2.2.4** Complete tax-account setup and real accounting-entry fixture tests for Sales/Purchase Invoices, withholding, credit/debit notes, and rounding.
+    - **Scope note (2026-12-30):** ERP-native field/link and balanced GL fixture coverage is complete; live withholding, tax-account posting, and official-rounding implementation remain open.
+    - [x] **2.2.4.1** Verify live ERPNext GL-entry fixtures for normal Sales Invoices and credit notes with Dominican custom fields.
+      - **Evidence (2026-12-29):** Verified live ERPNext GL-entry fixtures for normal and credit-note Sales Invoices with Dominican fiscal and adjustment fields; 2/2 direct Frappe tests passed with balanced debit and credit totals. Purchase Invoice, debit-note, withholding, tax-account, and official-rounding live coverage remain open.
+    - [x] **2.2.4.2** Verify live Purchase Invoice, Purchase return, and Sales debit-note GL-entry fixtures.
+      - **Evidence (2026-12-30):** Direct live Frappe test run passed 5/5 accounting-entry fixtures: normal Sales Invoice, Sales credit note, Purchase Invoice, Purchase return, and Sales debit note. Each submitted voucher produced balanced debit and credit totals and was cancelled after verification.
+    - [x] **2.2.4.3** Add bounded Dominican tax-account and rounding fixture coverage.
+      - **Evidence (2026-12-30):** Added account-classification and rounding-difference helpers, standalone tests, and a live Account/Sales Invoice rounding-account linkage fixture. Direct live Frappe suite passed 6/6 accounting-entry fixtures. This verifies ERP-native field/link behavior only, not Dominican statutory withholding rates, tax-account placement, or official rounding policy.
+  - [ ] **2.2.5** Complete RNC checksum/registry validation, official withholding statutes, credit/debit mappings, tax-account sign-off, and DGII rounding/amount rules with independent specialist evidence.
+    - [x] **2.2.5.1** Create a statutory evidence register with required source, effective-date, worked-example, specialist-sign-off, implementation, exception, and production decisions.
+      - **Evidence (2026-12-30):** Added `STATUTORY-EVIDENCE-REGISTER.md` covering RNC, ITBIS, ISR/ITBIS withholding, tax accounts, credit/debit notes, DGII rounding, reports, e-CF, and TSS/IR-3.
+    - [ ] **2.2.5.2** Obtain current RNC/checksum and DGII registry evidence; implement only independently approved validation behavior.
+    - [ ] **2.2.5.3** Obtain official withholding statutes and tax-account sign-off; replace bounded user-entered values and reference fixtures with approved calculation and posting behavior.
+    - [ ] **2.2.5.4** Obtain official credit/debit document and DGII rounding rules; replace historical 33/34 and general half-up mappings with verified behavior.
   - **Verified (2026-12-22):** Added ERP-native fields for Company RNC/type, Customer/Supplier RNC/taxpayer type, Item goods/service classification, Payment Entry payment method, Sales/Purchase ITBIS indicators, tax inclusion, ITBIS/ISR withholding, Account DGII classification, Item Tax Template indicator, and a Sales Invoice rounding account.
   - **Verified arithmetic:** Added decimal half-up rounding helper and test. RNC formatting and 18/16/0 reference mapping tests passed.
-  - **Remaining:** RNC checksum/registry validation, actual withholding statutes, tax account setup, credit/debit mappings, accounting-entry fixture tests, and official DGII rounding rules remain pending review.
-  - **Next action:** Complete the remaining statutory validation and integration tasks; prepare for Phase 3.
+  - **2026-12-29:** Added bounded withholding validation and historical 33/34 debit/credit fixture mapping, plus Sales/Purchase original-document and adjustment-kind custom fields.
 - [ ] **2.3** Validate and certify the implementation with Dominican authorities. Prepare and submit all required documentation, samples, and evidence of compliance.
   - **Reference report baseline (2026-12-29):** Added ERPNext Script Reports `DGII 606 Reference`, `DGII 607 Reference`, `DGII 608 Reference`, and `DGII 623 Reference`. 606/607 provide purchase/sales totals, 608 provides cancelled Sales Invoices and cancellation reason, and 623 provides purchase withholding totals. All reports migrated and registered successfully; smoke tests returned 12, 10, 6, and 10 columns with no rows for empty periods.
   - **Important:** These are internal reference reports, not official DGII export layouts or certification evidence. Exact 606/607/608/623 layouts, corrections, totals, and CSV/text formats remain pending official specifications.
@@ -98,14 +123,22 @@ When asked to continue:
 **Depends on:** Phase 2.
 
 - [ ] **3.1** Implement all required DGII and internal reports: electronic and physical invoicing, tax declarations, accounting journals, and financial statements.
-  - **Status (2026-12-22):** Initial report definitions and layouts are complete. Integration with fiscal documents and accounting entries is in progress.
-  - **Next action:** Complete report integration; begin internal and external testing.
+  - [x] **3.1.1** Integrate DGII 606/607/608/623 reference reports with persistent Dominican Fiscal Document source records and ERP accounting vouchers.
+    - **Evidence (2026-12-30):** Added `dgii_reference_utils.attach_fiscal_document`, applying fiscal code, fiscal number, accounting/fiscal/DGII states, and original-document references to 606/607/608/623 report datasets. Live December-period smoke test returned 12, 10, 6, and 10 columns with zero rows on the empty development period.
+  - [ ] **3.1.2** Add accounting-journal, financial-statement, physical-invoice, tax-declaration, and official DGII export/report layouts.
+  - **Status:** Reference layouts and fiscal-record integration exist; official export layouts and remaining report families remain pending official specifications.
 - [ ] **3.2** Integrate with external systems: DGII web services, payment gateways, and banking interfaces. Implement data import/export as required.
   - **Status:** Pending. Define integration requirements and prioritize based on stakeholder input.
   - **Next action:** Identify and engage with external system stakeholders; define and document integration requirements.
 - [ ] **3.3** Implement durable after-commit background submission, polling, retries with backoff, duplicate prevention, ambiguous-timeout recovery, status visibility, controlled reprocessing, and an access-controlled audit trail.
   - **Scaffold verified (2026-12-29):** Durable queue DocType, unique idempotency key, fiscal-document duplicate protection, retry fields/backoff, hourly processing, and no-network disabled transport are implemented and migrated.
   - **Remaining:** after-commit enqueue hooks, polling, ambiguous timeout, Track ID recovery, state transitions, and permission/audit controls await official transport contracts and credentials.
+- [x] **3.3.1** Add after-commit enqueue hooks for submitted Sales and Purchase Invoices with fiscal numbers and stable idempotency keys.
+    - **Evidence (2026-12-30):** Added durable fiscal-document/ECF queue creation after commit, stable SHA-256 idempotency keys, localization gating, and Sales/Purchase `on_submit` doc events. Live Frappe hook inspection found `erpnext_do.tasks.enqueue_ecf_after_submit` on both doctype submit hooks. Standalone queue helper tests pass 16/16.
+  - **Remaining:** polling, ambiguous timeout, Track ID recovery, state transitions, and permission/audit controls await official transport contracts and credentials.
+- [x] **3.3.2** Add bounded state-transition, permission, controlled-reprocessing, and audit controls.
+    - **Evidence (2026-12-30):** Added allowed transition matrix, write-permission guards, failed-submission reprocessing, last-transition and audit-log fields, and audited queue/retry/failure transitions. Live migration verified audit fields; direct live DocType suite passed 4/4.
+  - **Remaining:** polling, ambiguous timeout, Track ID recovery, and official status transitions await transport contracts and credentials.
 - [ ] **3.4** Validate and certify the reporting and integration implementation with Dominican authorities. Prepare and submit all required documentation, samples, and evidence of compliance.
   - **Status:** Pending. Prepare documentation and evidence of compliance for submission to Dominican authorities.
   - **Next action:** Complete any remaining implementation tasks; compile and submit certification documentation.
@@ -115,8 +148,10 @@ When asked to continue:
 **Depends on:** Phase 3.
 
 - [ ] **4.1** Finalize all documentation, including user manuals, technical documentation, and installation and upgrade procedures.
-  - **Status:** Pending. Compile and review documentation for completeness and accuracy.
-  - **Next action:** Complete documentation; prepare for final review and approval.
+  - [x] **4.1.1** Add a staged installation, upgrade, verification, backup, and rollback runbook.
+    - **Evidence (2026-12-30):** Added `DEPLOYMENT-RUNBOOK.md` covering supported stack, backup, install, upgrade, migration/cache verification, app inventory, no-network smoke checks, coordinated rollback, and production blockers.
+  - [ ] **4.1.2** Add complete user manuals and operational support procedures for business users and administrators.
+  - **Next action:** Prepare user manuals and support runbooks after statutory workflows and live transport are independently verified.
 - [ ] **4.2** Train users and administrators on the new system, focusing on Dominican-specific features and compliance requirements.
   - **Status:** Pending. Develop training materials and schedule training sessions.
   - **Next action:** Complete training material development; schedule and conduct training sessions.
@@ -132,9 +167,11 @@ When asked to continue:
 **Depends on:** Outbound queue and fiscal document contracts.
 
 - [ ] **4.1** Implement recipient lookup, document delivery, receipt acknowledgments, and commercial acceptance/rejection. Preserve distinct DGII and recipient states.
-  - **Status (2026-12-29):** Deferred until official recipient delivery and commercial-response contracts are confirmed.
+  - [x] **4.1.1** Add explicit local commercial acknowledgement placeholders and repeat-response guards.
+    - **Evidence (2026-12-30):** Added `Not Sent/Pending/Received/Rejected/Unknown` acknowledgement state, reference/message/date fields, write-permission guards, and no-transport acknowledgement marking. Live migration verified all four fields; no DGII or recipient acknowledgement is claimed.
+  - **Remaining:** official recipient lookup, delivery, DGII/recipient acknowledgement transport, and commercial-response endpoints await contracts and credentials.
 - [ ] **4.2** Implement secure inbound e-CF reception with authentication, certificate/signature verification, schema validation, replay protection, resource limits, duplicate detection, and reviewed draft Purchase Invoices.
-  - **Reference scaffold (2026-12-29):** Added `Dominican Supplier ECF` with company/RNC/e-NCF duplicate protection, SHA-256 XML hash replay detection, private XML storage, reference-XSD validation, signature state, and audit tracking. Live smoke test passed private storage, hash generation, duplicate rejection, and invalid-schema rejection.
+  - **Reference scaffold (2026-12-29):** Added `Dominican Supplier ECF` with company/RNC/e-NCF duplicate protection, SHA-256 XML hash replay detection, private XML storage, reference-XSD validation, signature state, and audit tracking. Live smoke test passed private storage, hash generation, duplicate rejection, and invalid-schema rejection; signature/authentication and Purchase Invoice review remain pending.
   - **Remaining:** certificate/signature verification, endpoint authentication, replay nonce/resource limits, draft Purchase Invoice creation/review, acknowledgments, and commercial responses await official DGII specifications and credentials.
 
 ## Progress log
@@ -149,5 +186,22 @@ When asked to continue:
 - **Draft Purchase Invoice (2026-12-29):** Valid supplier e-CF records can extract RNC, e-NCF, supplier name, issue date, and sequence validity date, resolve or create a Supplier in a non-group Supplier Group, and create an unsubmitted Purchase Invoice with fiscal fields. Live smoke test created draft `ACC-PINV-2026-00001`, `docstatus=0`, and linked it to the supplier record. No invoice submission or posting occurs automatically.
 - **2026-12-29:** Completed reviewed draft Purchase Invoice creation from validated supplier e-CF XML. Verified an unsubmitted `ACC-PINV-*` record is created, linked to supplier RNC/e-NCF data, and never posted automatically.
 - **2026-12-29:** Added separate commercial recipient states (`Pending`, `Accepted`, `Rejected`, `Not Sent`) and local accepted/rejected actions to `Dominican Supplier ECF`. Live smoke test verified state separation and rejection reason capture; no recipient/DGII commercial transport was sent.
-- **2026-12-29:** `hrms_do` added Employee RNC/Cédula, TSS affiliate, IR-3 taxpayer, salary component statutory category, salary slip TSS/IR-3 fields, and disabled fixture helpers. Live HRMS metadata and two payroll fixture tests passed; no statutory calculation is effective.
-- **Next action:** Add commercial acceptance/rejection acknowledgement placeholders or move to HRMS statutory fixture work in `hrms_do`. Official DGII transport contracts, signature verification, and submission credentials remain blockers.
+- **2026-12-29:** `hrms_do` added Dominican Holiday List and Payroll Entry schedule mapping scaffolding. Six payroll/holiday fixture tests pass; no official statutory calendar or schedule is asserted.
+- **2026-12-29:** `hrms_do` added and migrated disabled `Dominican TSS Reference` and `Dominican IR-3 Reference` reports. Live smoke tests passed with 10 and 9 columns and no statutory amounts; official rules and layouts remain blocked.
+- **2026-12-29:** `hrms_do` added Dominican Expense Claim, Expense Claim Detail, and Additional Salary commission mapping fields. Eight commission/expense/holiday/payroll fixture tests pass; statutory treatment remains pending.
+- **2026-12-29:** `hrms_do` added company-isolation, required-role, and statutory sign-off fixture gates. Eleven HR fixture tests pass; production statutory activation remains closed until independent TSS/IR-3, holiday, export, and accounting review.
+- **2026-12-29:** Completed 1.4.1 statutory-compliance audit and 1.4.2 Dominican identifier/workflow adaptation. Added fiscal-number and NCF range validation, documented compliance blockers, passed 17 standalone tests, and completed a live Bench migration.
+- **2026-12-29:** Completed 1.4.3 public asset/XSD provenance review and 1.4.4 ERP/HR Dominican setup documentation. The combined standalone asset, identifier, accounting, XML, and HR suite passes 23/23 tests.
+- **2026-12-29:** Completed 1.4.5 Dominican Odoo feature-parity comparison and 1.4.6 final adaptation test/evidence gates.
+- **2026-12-29:** Completed all split 1.4 subtasks: statutory audit, Dominican validation adaptation, asset/XSD provenance review, ERP/HR documentation, Odoo feature-parity review, and 23-test live/migration evidence gates. Parent item 1.4 is complete as a development adaptation milestone, not a production compliance certification.
+- **Next action:** Resume Phase 2 with item 2.2; complete statutory RNC registry/checksum review, withholding and tax-account behavior, credit/debit mappings, accounting-entry fixture tests, and DGII rounding rules.
+- **2026-12-29:** Continued item 2.2 with bounded withholding validation, reference debit/credit fixture mapping, original-fiscal/adjustment-kind invoice fields, after-migrate field synchronization, live migration, and live custom-field metadata verification. 13 accounting/identifier tests pass; statutory withholding, real GL entry fixtures, RNC registry/checksum, and official rounding remain blocked or pending.
+- **2026-12-30:** Continued item 2.2.4 with live Purchase Invoice, Purchase return, and Sales debit-note GL-entry fixture verification. Added pending item 2.2.4.3 for Dominican withholding, tax-account, and official-rounding fixtures.
+- **2026-12-30:** Completed bounded item 2.2.4.3 with tax-account classification and rounding-difference helpers plus live Account/Sales Invoice rounding-linkage coverage. Live Frappe accounting suite passed 6/6; standalone suite passed 27/27.
+- **Next action:** Complete independent statutory review 2.2.5; obtain evidence for RNC registry/checksum, withholding statutes, credit/debit mappings, tax-account sign-off, and official DGII rounding rules.
+- **2026-12-30:** Added `STATUTORY-EVIDENCE-REGISTER.md` and split 2.2.5 into RNC/registry, withholding/tax-account, and credit/debit/rounding evidence tasks. Standalone migration suite passes 27/27; live accounting suite passes 6/6.
+- **Next action:** External evidence remains required for 2.2.5.2 through 2.2.5.4. Continue only bounded development tasks until independent RNC/DGII/DT specialists supply current source-backed sign-off.
+- **2026-12-30:** Added item 3.3.1 after-commit enqueue hooks for submitted Sales/Purchase Invoices. Live migration and hook inspection passed; queue still uses disabled no-network transport and awaits official polling/status contracts.
+- **Next action:** Continue item 3.3 with polling, ambiguous-timeout, Track ID recovery, state-transition, permission, and audit controls when official transport contracts and credentials are available.
+- **2026-12-30:** Hardened supplier e-CF commercial acknowledgement scaffolding with explicit not-sent states, repeat-response guards, and write-permission checks. Live DocType migration verified acknowledgement fields; external recipient/DGII transport remains blocked.
+- **Next action:** Continue supplier exchange 4.1/4.2 and outbound queue controls only in bounded/non-network form until official recipient and DGII contracts plus credentials are available.

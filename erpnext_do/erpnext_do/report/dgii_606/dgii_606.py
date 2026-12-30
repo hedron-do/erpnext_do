@@ -1,6 +1,7 @@
 import frappe
 
 from erpnext_do.accounting import build_dgii_606_rows
+from erpnext_do.report.dgii_reference_utils import attach_fiscal_document
 
 
 COLUMNS = [
@@ -43,5 +44,7 @@ def execute(filters=None):
 	for invoice in invoices:
 		supplier = frappe.db.get_value("Supplier", invoice.supplier, ["tax_id", "do_rnc"], as_dict=True)
 		invoice.do_rnc = supplier.do_rnc if supplier and supplier.do_rnc else (supplier.tax_id if supplier else None)
+
+	invoices = attach_fiscal_document(invoices, "Purchase Invoice")
 
 	return COLUMNS, build_dgii_606_rows(invoices)

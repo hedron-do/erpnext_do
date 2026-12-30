@@ -5,7 +5,7 @@
  "creation":"2026-12-29 00:00:00.000000",
  "doctype":"DocType",
  "engine":"InnoDB",
- "field_order":["company","fiscal_document","source_doctype","source_docname","idempotency_key","column_break_1","environment","state","track_id","section_break_1","attempts","max_attempts","next_retry","last_attempt","error_message","xml_attachment"],
+ "field_order":["company","fiscal_document","source_doctype","source_docname","idempotency_key","column_break_1","environment","state","track_id","section_break_1","attempts","max_attempts","next_retry","last_attempt","error_message","last_transition","audit_log","xml_attachment"],
  "fields":[
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1},
   {"fieldname":"fiscal_document","fieldtype":"Link","label":"Fiscal Document","options":"Dominican Fiscal Document","reqd":1},
@@ -22,6 +22,8 @@
   {"fieldname":"next_retry","fieldtype":"Datetime","label":"Next Retry","read_only":1},
   {"fieldname":"last_attempt","fieldtype":"Datetime","label":"Last Attempt","read_only":1},
   {"fieldname":"error_message","fieldtype":"Small Text","label":"Error Message","read_only":1},
+  {"fieldname":"last_transition","fieldtype":"Small Text","label":"Last Transition","read_only":1},
+  {"fieldname":"audit_log","fieldtype":"Text","label":"Transition Audit Log","read_only":1},
   {"fieldname":"xml_attachment","fieldtype":"Attach","label":"XML Attachment"}
  ],
  "index_web_pages_for_search":0,"links":[],"modified":"2026-12-29 00:00:00.000000","modified_by":"Administrator","module":"Erpnext Do","name":"Dominican ECF Submission","naming_rule":"Expression","owner":"Administrator",

@@ -5,7 +5,7 @@
  "creation": "2026-12-29 00:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": ["company","supplier","sender_rnc","document_code","encf","issue_date","amount_total","xml_attachment","xml_hash","section_break_1","state","signature_status","validation_status","purchase_invoice","failure_message","commercial_state","commercial_reason","commercial_response_date","received_on"],
+ "field_order": ["company","supplier","sender_rnc","document_code","encf","issue_date","amount_total","xml_attachment","xml_hash","section_break_1","state","signature_status","validation_status","purchase_invoice","failure_message","commercial_state","commercial_reason","commercial_response_date","acknowledgement_state","acknowledgement_reference","acknowledgement_message","acknowledgement_received_on","received_on"],
  "fields": [
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1},
   {"fieldname":"supplier","fieldtype":"Link","label":"Supplier","options":"Supplier"},
@@ -25,7 +25,11 @@
   {"fieldname":"received_on","fieldtype":"Datetime","label":"Received On","read_only":1},
   {"default":"Pending","fieldname":"commercial_state","fieldtype":"Select","label":"Commercial Recipient State","options":"Pending\nAccepted\nRejected\nNot Sent","read_only":1},
   {"fieldname":"commercial_reason","fieldtype":"Small Text","label":"Commercial Rejection Reason"},
-  {"fieldname":"commercial_response_date","fieldtype":"Datetime","label":"Commercial Response Date","read_only":1}
+  {"fieldname":"commercial_response_date","fieldtype":"Datetime","label":"Commercial Response Date","read_only":1},
+  {"default":"Not Sent","fieldname":"acknowledgement_state","fieldtype":"Select","label":"Recipient Acknowledgement State","options":"Not Sent\nPending\nReceived\nRejected\nUnknown","read_only":1},
+  {"fieldname":"acknowledgement_reference","fieldtype":"Data","label":"Acknowledgement Reference","read_only":1},
+  {"fieldname":"acknowledgement_message","fieldtype":"Small Text","label":"Acknowledgement Message","read_only":1},
+  {"fieldname":"acknowledgement_received_on","fieldtype":"Datetime","label":"Acknowledgement Received On","read_only":1}
  ],
  "index_web_pages_for_search":0,"links":[],"modified":"2026-12-29 00:00:00.000000","modified_by":"Administrator","module":"Erpnext Do","name":"Dominican Supplier ECF","naming_rule":"Expression","owner":"Administrator",
  "permissions":[{"create":1,"delete":1,"email":1,"export":1,"print":1,"read":1,"report":1,"role":"System Manager","share":1,"write":1},{"create":1,"read":1,"write":1,"role":"Accounts Manager","report":1},{"read":1,"role":"Accounts User","report":1}],

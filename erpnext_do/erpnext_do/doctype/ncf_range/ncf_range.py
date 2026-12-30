@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Hedron SRL and contributors
 # For license information, please see license.txt
 
+import re
+
 import frappe
 from frappe.model.document import Document
 from frappe.utils import get_datetime, getdate
@@ -8,10 +10,23 @@ from frappe.utils import get_datetime, getdate
 
 class NCFRange(Document):
 	def validate(self):
+		self._validate_identifier_format()
 		self._validate_numbers()
 		self._validate_overlap()
 		self._validate_cancellation()
 		self._update_stock_status()
+
+	def _validate_identifier_format(self):
+		code = str(self.fiscal_document_code or "").strip()
+		if not re.fullmatch(r"[0-9]{2}", code):
+			frappe.throw("Fiscal Document Code must be exactly two digits")
+		prefix = re.sub(r"\s+", "", str(self.prefix or "")).upper()
+		if not re.fullmatch(r"[A-Z0-9]+", prefix):
+			frappe.throw("Prefix must contain only letters and digits")
+		if len(prefix) > 20:
+			frappe.throw("Prefix is too long")
+		self.fiscal_document_code = code
+		self.prefix = prefix
 
 	def _validate_numbers(self):
 		if self.start_number < 1:

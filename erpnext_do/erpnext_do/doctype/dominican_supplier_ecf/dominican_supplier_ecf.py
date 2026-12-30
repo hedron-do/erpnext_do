@@ -168,8 +168,25 @@ class DominicanSupplierECF(Document):
 		self.db_set("state", "Draft Purchase Invoice", update_modified=True)
 		return invoice.name
 
+	def _validate_commercial_permission(self):
+		if not frappe.has_permission("Dominican Supplier ECF", "write", doc=self):
+			frappe.throw("Not permitted to record a commercial supplier e-CF response", frappe.PermissionError)
+
+	@frappe.whitelist()
+	def mark_acknowledgement_not_sent(self):
+		"""Record a local acknowledgement placeholder without claiming DGII/recipient transport."""
+		self._validate_commercial_permission()
+		self.db_set("acknowledgement_state", "Not Sent", update_modified=True)
+		self.db_set("acknowledgement_reference", "", update_modified=False)
+		self.db_set("acknowledgement_message", "No recipient or DGII acknowledgement transport was sent", update_modified=False)
+		self.db_set("acknowledgement_received_on", None, update_modified=False)
+		return "Acknowledgement remains Not Sent; no transport was sent"
+
 	@frappe.whitelist()
 	def accept_commercially(self):
+		self._validate_commercial_permission()
+		if self.commercial_state in ("Accepted", "Rejected"):
+			frappe.throw("A commercial response has already been recorded")
 		if self.state in ("Duplicate", "Rejected"):
 			frappe.throw("Duplicate or rejected supplier e-CFs cannot be commercially accepted")
 		self.db_set("commercial_state", "Accepted", update_modified=True)
@@ -180,6 +197,9 @@ class DominicanSupplierECF(Document):
 
 	@frappe.whitelist()
 	def reject_commercially(self, reason=None):
+		self._validate_commercial_permission()
+		if self.commercial_state in ("Accepted", "Rejected"):
+			frappe.throw("A commercial response has already been recorded")
 		if not reason:
 			frappe.throw("A commercial rejection reason is required")
 		if self.state in ("Duplicate", "Rejected"):

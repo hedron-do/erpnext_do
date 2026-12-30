@@ -17,6 +17,7 @@ def get_custom_fields():
 			{"fieldname":"do_isr_withheld","label":"ISR Withheld","fieldtype":"Currency","insert_after":"do_itbis_withheld"},
 			{"fieldname":"do_rounding_account","label":"Dominican Rounding Account","fieldtype":"Link","options":"Account","insert_after":"do_isr_withheld"},
 			{"fieldname":"do_cancellation_reason","label":"DGII Cancellation Reason","fieldtype":"Small Text","insert_after":"do_original_fiscal_number"},
+			{"fieldname":"do_adjustment_kind","label":"Dominican Adjustment Kind","fieldtype":"Select","options":"\nFiscal Invoice\nDebit Note\nCredit Note","default":"Fiscal Invoice","insert_after":"do_original_fiscal_number","description":"Reference classification only; confirm against the current official DGII document code."},
 		],
 		"Purchase Invoice": [
 			{"fieldname":"do_fiscal_document_code","label":"Fiscal Document Code","fieldtype":"Data","insert_after":"naming_series"},
@@ -27,6 +28,8 @@ def get_custom_fields():
 			{"fieldname":"do_tax_included","label":"Tax Included in Item Amount","fieldtype":"Check","default":"0","insert_after":"do_itbis_indicator"},
 			{"fieldname":"do_itbis_withheld","label":"ITBIS Withheld","fieldtype":"Currency","insert_after":"do_tax_included"},
 			{"fieldname":"do_isr_withheld","label":"ISR Withheld","fieldtype":"Currency","insert_after":"do_itbis_withheld"},
+			{"fieldname":"do_original_fiscal_number","label":"Original Fiscal Number","fieldtype":"Data","insert_after":"do_fiscal_valid_until"},
+			{"fieldname":"do_adjustment_kind","label":"Dominican Adjustment Kind","fieldtype":"Select","options":"\nFiscal Invoice\nDebit Note\nCredit Note","default":"Fiscal Invoice","insert_after":"do_original_fiscal_number","description":"Reference classification only; confirm against the current official DGII document code."},
 		],
 		"Company": [
 			{"fieldname":"do_rnc","label":"RNC","fieldtype":"Data","insert_after":"tax_id","description":"Dominican RNC/Cédula formatting only"},

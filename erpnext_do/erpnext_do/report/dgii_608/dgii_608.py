@@ -1,6 +1,7 @@
 import frappe
 
 from erpnext_do.accounting import build_dgii_608_rows
+from erpnext_do.report.dgii_reference_utils import attach_fiscal_document
 
 
 COLUMNS = [
@@ -33,4 +34,5 @@ def execute(filters=None):
 		],
 		order_by="posting_date asc, name asc",
 	)
+	invoices = attach_fiscal_document(invoices, "Sales Invoice")
 	return COLUMNS, build_dgii_608_rows(invoices)

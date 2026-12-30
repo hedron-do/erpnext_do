@@ -15,7 +15,7 @@ class TestNCFRange(FrappeTestCase):
 			{
 				"doctype": "NCF Range",
 				"company": company,
-				"fiscal_document_code": "TEST",
+				"fiscal_document_code": "31",
 				"prefix": "E31",
 				"document_kind": "e-NCF",
 				"start_number": 1,

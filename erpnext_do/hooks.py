@@ -97,6 +97,7 @@ required_apps = ["frappe/erpnext"]
 
 # before_install = "erpnext_do.install.before_install"
 after_install = "erpnext_do.custom_fields.setup_custom_fields"
+after_migrate = "erpnext_do.custom_fields.setup_custom_fields"
 # after_install = "erpnext_do.install.after_install"
 
 # Uninstallation
@@ -163,6 +164,12 @@ after_install = "erpnext_do.custom_fields.setup_custom_fields"
 doc_events = {
 	"File": {
 		"before_insert": "erpnext_do.file_events.enforce_private_fiscal_attachment",
+	},
+	"Sales Invoice": {
+		"on_submit": "erpnext_do.tasks.enqueue_ecf_after_submit",
+	},
+	"Purchase Invoice": {
+		"on_submit": "erpnext_do.tasks.enqueue_ecf_after_submit",
 	},
 }
 

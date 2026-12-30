@@ -4,10 +4,16 @@
 import frappe
 from frappe.model.document import Document
 
+from erpnext_do.erpnext_do.utils.dominican import (
+	normalize_dominican_document_code,
+	normalize_dominican_fiscal_number,
+)
+
 
 class DominicanFiscalDocument(Document):
 	def validate(self):
 		self.validate_source_document()
+		self.validate_identifier_format()
 		self.validate_unique_fiscal_number()
 		self.validate_state_separation()
 
@@ -20,6 +26,19 @@ class DominicanFiscalDocument(Document):
 			source_company = frappe.db.get_value(self.source_doctype, self.source_docname, "company")
 			if source_company != self.company:
 				frappe.throw("Source document company does not match the fiscal document company")
+
+	def validate_identifier_format(self):
+		document_code = normalize_dominican_document_code(self.document_code)
+		if not document_code:
+			frappe.throw("Fiscal Document Code must be exactly two digits")
+		self.document_code = document_code
+
+		fiscal_number = normalize_dominican_fiscal_number(self.fiscal_number)
+		if not fiscal_number:
+			frappe.throw("Fiscal Number is required")
+		if len(fiscal_number) > 50:
+			frappe.throw("Fiscal Number is too long")
+		self.fiscal_number = fiscal_number
 
 	def validate_unique_fiscal_number(self):
 		duplicate = frappe.db.exists(
