@@ -48,3 +48,5 @@ Before enabling localization:
 Official withholding, tax-account, rounding, report-layout, signing, transport, replay, and supplier acknowledgement behavior remains pending independent statutory review.
 
 See `DEPLOYMENT-RUNBOOK.md` for staged install, upgrade, verification, rollback, backup, and production-blocker procedures.
+
+See `OPERATIONS-MANUAL.md` for administrator workflows and `USER-WORKFLOW-GUIDE.md` for fiscal, supplier, report, and payroll user procedures.

@@ -150,16 +150,23 @@ When asked to continue:
 - [ ] **4.1** Finalize all documentation, including user manuals, technical documentation, and installation and upgrade procedures.
   - [x] **4.1.1** Add a staged installation, upgrade, verification, backup, and rollback runbook.
     - **Evidence (2026-12-30):** Added `DEPLOYMENT-RUNBOOK.md` covering supported stack, backup, install, upgrade, migration/cache verification, app inventory, no-network smoke checks, coordinated rollback, and production blockers.
-  - [ ] **4.1.2** Add complete user manuals and operational support procedures for business users and administrators.
+  - [x] **4.1.2** Add complete user manuals and operational support procedures for business users and administrators.
+    - **Evidence (2026-12-30):** Added `OPERATIONS-MANUAL.md` and `USER-WORKFLOW-GUIDE.md`, linked them from the ERP README, and documented fiscal, supplier, queue, report, payroll, escalation, end-of-period, and production-gate procedures.
+  - [x] **4.1.3** Add training curriculum and support/change-control planning.
+    - **Evidence (2026-12-30):** Added `TRAINING-CURRICULUM.md` and `SUPPORT-MAINTENANCE.md`. Training curriculum and support/change-control planning are complete; live attendance, role sign-off, production support ownership, and production deployment remain blocked.
   - **Next action:** Prepare user manuals and support runbooks after statutory workflows and live transport are independently verified.
 - [ ] **4.2** Train users and administrators on the new system, focusing on Dominican-specific features and compliance requirements.
-  - **Status:** Pending. Develop training materials and schedule training sessions.
-  - **Next action:** Complete training material development; schedule and conduct training sessions.
+  - [x] **4.2.1** Prepare accounting, supplier, queue, report, administrator, and payroll training curriculum.
+    - **Evidence (2026-12-30):** Added `TRAINING-CURRICULUM.md` with role-specific modules, practice workflows, reference/report limitations, payroll-disablement gates, and a certification boundary.
+  - [ ] **4.2.2** Schedule and conduct live training; record attendance and role competency sign-off.
+  - **Next action:** Complete role-based live training and competency sign-off; do not present unverified statutory or transport features as certified.
 - [ ] **4.3** Deploy the system to the production environment. Monitor for issues and provide immediate support as users transition to the new system.
   - **Status:** Pending. Prepare deployment plan and conduct final testing in the production environment.
   - **Next action:** Complete deployment planning and testing; execute the deployment.
-- [ ] **4.4** Provide post-deployment support and maintenance. Address any issues, bugs, or enhancement requests that arise after deployment.
-  - **Status:** Pending. Define support and maintenance processes and responsibilities.
+- [ ] **4.4** Provide post-deployment support and maintenance. Address any issues, bugs, and enhancement requests that arise after deployment.
+  - [x] **4.4.1** Define severity, incident evidence, maintenance, change-control, and escalation procedures.
+    - **Evidence (2026-12-30):** Added `SUPPORT-MAINTENANCE.md` with Sev 1–3 handling, fiscal/queue evidence, backup rollback, maintenance schedule, statutory change control, enhancement criteria, and production-support closure gates.
+  - [ ] **4.4.2** Assign production support owners and operate the maintenance plan after deployment.
   - **Next action:** Establish support and maintenance procedures; monitor and address post-deployment issues.
 
 ### Phase 4 — Supplier exchange
